@@ -9,11 +9,17 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="PkwDevFramework.WpfMvvm" Version="1.0.0" />
+    <PackageReference Include="HandyControl" Version="3.5.1" />
+    <PackageReference Include="PkwDevFramework.WpfMvvm" Version="1.0.1.1" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\PkwHCFramework.Core\PkwHCFramework.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Config\" />
+    <Folder Include="Models\" />
   </ItemGroup>
 
 </Project>
