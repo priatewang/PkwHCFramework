@@ -13,42 +13,49 @@
     DataContext="{Binding Source={StaticResource Locator}, Path=Main}"
     mc:Ignorable="d">
     <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="31*" />
-            <ColumnDefinition Width="353*" />
-        </Grid.ColumnDefinitions>
-        <StackPanel Margin="0,0,5,1" Background="{StaticResource BackgroundBrush}">
-            <!--<TextBlock HorizontalAlignment="Center" Text="导航栏" />-->
-            <Grid Height="50">
-                <Image Width="26" Margin="26,11,148,11" />
-            </Grid>
-            <ItemsControl
-                Width="141"
-                Height="685"
-                HorizontalAlignment="Stretch"
-                ItemsSource="{Binding NavigationButtons}">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <StackPanel />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate DataType="{x:Type mvvm:NavigationButton}">
-                        <RadioButton
-                            Height="40"
-                            Margin="0,0,0,0"
-                            HorizontalAlignment="Stretch"
-                            VerticalAlignment="Top"
-                            hc:IconElement.Geometry="{Binding IconGeometry}"
-                            Command="{Binding Path=DataContext.ChangePage, RelativeSource={RelativeSource AncestorType=Window}}"
-                            CommandParameter="{Binding CommandParameter}"
-                            Content="{Binding Content}"
-                            IsChecked="{Binding IsChecked}"
-                            Style="{StaticResource RadioButtonIcon}" />
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-        </StackPanel>
-        <ContentControl Grid.Column="1" Content="{Binding CurrentPage}" />
+        <Grid.RowDefinitions>
+            <RowDefinition Height="13*" />
+            <RowDefinition Height="184*" />
+        </Grid.RowDefinitions>
+        <Grid></Grid>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="31*" />
+                <ColumnDefinition Width="353*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Margin="0,0,5,1" Background="{StaticResource BackgroundBrush}">
+                <!--<TextBlock HorizontalAlignment="Center" Text="导航栏" />-->
+
+                <ItemsControl
+                    Width="141"
+                    Height="685"
+                    HorizontalAlignment="Stretch"
+                    ItemsSource="{Binding NavigationButtons}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type mvvm:NavigationButton}">
+                            <RadioButton
+                                Height="40"
+                                Margin="0,5,0,0"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Top"
+                                hc:IconElement.Geometry="{Binding IconGeometry}"
+                                hc:IconElement.Height="30"
+                                hc:IconElement.Width="30"
+                                Command="{Binding Path=DataContext.ChangePage, RelativeSource={RelativeSource AncestorType=Window}}"
+                                CommandParameter="{Binding CommandParameter}"
+                                Content="{Binding Content}"
+                                IsChecked="{Binding IsChecked}"
+                                Style="{StaticResource RadioButtonIcon}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+            <ContentControl Grid.Column="1" Content="{Binding CurrentPage}" />
+        </Grid>
     </Grid>
 </Window>

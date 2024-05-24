@@ -5,7 +5,9 @@ VisualStudioVersion = 17.9.34723.18
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PkwHCFramework.App", "PkwHCFramework.App\PkwHCFramework.App.csproj", "{4592986A-8ADD-45FC-A4F4-9617B0D27B0A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PkwHCFramework.Core", "PkwHCFramework.Core\PkwHCFramework.Core.csproj", "{33B90F89-757D-4DB3-B8C7-61340402CD61}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PkwHCFramework.Core", "PkwHCFramework.Core\PkwHCFramework.Core.csproj", "{33B90F89-757D-4DB3-B8C7-61340402CD61}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PkwHCFramework.ResourceControls", "PkwHCFramework.ResourceControls\PkwHCFramework.ResourceControls.csproj", "{8321EF1C-1F94-480B-90AD-4195CD6565BD}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +23,10 @@ Global
 		{33B90F89-757D-4DB3-B8C7-61340402CD61}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{33B90F89-757D-4DB3-B8C7-61340402CD61}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{33B90F89-757D-4DB3-B8C7-61340402CD61}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8321EF1C-1F94-480B-90AD-4195CD6565BD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8321EF1C-1F94-480B-90AD-4195CD6565BD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8321EF1C-1F94-480B-90AD-4195CD6565BD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8321EF1C-1F94-480B-90AD-4195CD6565BD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
