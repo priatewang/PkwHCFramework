@@ -20,5 +20,16 @@ namespace PkwHCFramework.App
         {
             InitializeComponent();
         }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            if (
+                MessageBox.Show("是否退出程序？", "提示", MessageBoxButton.YesNo, MessageBoxImage.Asterisk)
+                == MessageBoxResult.Yes
+            )
+            {
+                this.Close();
+            }
+        }
     }
 }

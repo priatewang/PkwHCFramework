@@ -1,0 +1,5 @@
+﻿Home,主页
+DataMonitor,数据监控
+CurveDetection,曲线检测
+History,历史记录
+User,用户管理

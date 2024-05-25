@@ -1,8 +1,28 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="/Pw.UniversalHostComputer.ResourceLibrary;component/Themes/BaseColors.xaml" />
-        <ResourceDictionary Source="/Pw.UniversalHostComputer.ResourceLibrary;component/Themes/Brushes.xaml" />
-        <ResourceDictionary Source="/Pw.UniversalHostComputer.ResourceLibrary;component/Themes/Geometry.xaml" />
-        <ResourceDictionary Source="/Pw.UniversalHostComputer.ResourceLibrary;component/Themes/Fonts.xaml" />
+        <ResourceDictionary Source="/PkwHCFramework.ResourceControls;component/Themes/BaseColors.xaml" />
+        <ResourceDictionary Source="/PkwHCFramework.ResourceControls;component/Themes/Brushes.xaml" />
+        <ResourceDictionary Source="/PkwHCFramework.ResourceControls;component/Themes/Geometry.xaml" />
+        <ResourceDictionary Source="/PkwHCFramework.ResourceControls;component/Themes/Fonts.xaml" />
     </ResourceDictionary.MergedDictionaries>
+
+    <!--  Button  -->
+
+    <Style
+        x:Key="PrimaryButon"
+        BasedOn="{DynamicResource ButtonDefault}"
+        TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource ButtonTextBrush}" />
+    </Style>
+
+
+    <!--  Textblock  -->
+
+    <Style x:Key="MainTitle" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource ButtonTextBrush}" />
+        <Setter Property="FontSize" Value="{DynamicResource MainTitleFontSize}" />
+        <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+
 </ResourceDictionary>
