@@ -6,10 +6,10 @@ using System.Threading.Tasks;
 using Autofac;
 using PkwDevFramework.Common;
 using PkwDevFramework.WpfMvvm;
-using PkwHCFramework.App.ViewModels.Pages;
+using PkwHCFramework.ViewModels.Pages;
 using SqlSugar;
 
-namespace PkwHCFramework.App.ViewModels
+namespace PkwHCFramework.ViewModels
 {
     /// <summary>
     /// VM定位器

@@ -2,13 +2,10 @@
 using System.Data;
 using System.Windows;
 
-namespace PkwHCFramework.App
+namespace PkwHCFramework
 {
     /// <summary>
     /// Interaction logic for App.xaml
     /// </summary>
-    public partial class App : Application
-    {
-    }
-
+    public partial class App : Application { }
 }

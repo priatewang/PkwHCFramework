@@ -13,7 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace PkwHCFramework.App.Pages
+namespace PkwHCFramework.Pages
 {
     /// <summary>
     /// HomePage.xaml 的交互逻辑

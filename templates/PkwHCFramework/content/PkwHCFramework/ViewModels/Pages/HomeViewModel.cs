@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using PkwDevFramework.WpfMvvm;
 
-namespace PkwHCFramework.App.ViewModels.Pages
+namespace PkwHCFramework.ViewModels.Pages
 {
     public class HomeViewModel : PageViewModel { }
 }

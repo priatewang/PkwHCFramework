@@ -1,9 +1,9 @@
 ﻿<UserControl
-    x:Class="PkwHCFramework.App.Pages.HomePage"
+    x:Class="PkwHCFramework.Pages.HomePage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:local="clr-namespace:PkwHCFramework.App.Pages"
+    xmlns:local="clr-namespace:PkwHCFramework.Pages"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     d:DesignHeight="1000"
     d:DesignWidth="1920"

@@ -8,7 +8,7 @@ using System.Windows;
 using System.Windows.Media;
 using PkwDevFramework.WpfMvvm;
 
-namespace PkwHCFramework.App.ViewModels
+namespace PkwHCFramework.ViewModels
 {
     public class MainViewModel : NavViewModel
     {
@@ -16,7 +16,7 @@ namespace PkwHCFramework.App.ViewModels
 
         public override void Init()
         {
-            ViewNamespace = "PkwHCFramework.App.Pages";
+            ViewNamespace = "PkwHCFramework.Pages";
             MenuInit();
             ChangePage("HomePage");
         }
