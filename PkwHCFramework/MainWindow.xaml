@@ -19,7 +19,7 @@
             <RowDefinition Height="60" />
             <RowDefinition Height="184*" />
         </Grid.RowDefinitions>
-        <Grid Background="{DynamicResource PrimaryBrush}">
+        <Grid Background="{DynamicResource PrimaryBrush}" MouseMove="Grid_MouseMove">
             <TextBlock
                 Margin="162,0,0,0"
                 HorizontalAlignment="Left"

@@ -7,6 +7,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     d:DesignHeight="900"
     d:DesignWidth="1765"
+    DataContext="{Binding Source={StaticResource Locator}, Path=DataMonitor}"
     mc:Ignorable="d">
     <Grid>
         <TextBlock

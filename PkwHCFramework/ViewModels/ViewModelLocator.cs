@@ -49,6 +49,8 @@ namespace PkwHCFramework.ViewModels
             //注册VM
             builder.RegisterType<MainViewModel>();
             builder.RegisterType<HomeViewModel>();
+            builder.RegisterType<DataMonitorViewModel>();
+            //注册Page
 
             //创建Ioc容器
             IocContainer.SetContainer(builder.Build());
@@ -65,6 +67,10 @@ namespace PkwHCFramework.ViewModels
         public HomeViewModel Home
         {
             get { return IocContainer.Resolve<HomeViewModel>(); }
+        }
+        public DataMonitorViewModel DataMonitor
+        {
+            get { return IocContainer.Resolve<DataMonitorViewModel>(); }
         }
 
         #endregion
