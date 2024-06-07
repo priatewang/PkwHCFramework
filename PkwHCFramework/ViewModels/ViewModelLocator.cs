@@ -26,7 +26,7 @@ namespace PkwHCFramework.ViewModels
             builder.Register<ISqlSugarClient>(context =>
             {
                 var connectionString =
-                    "Data Source=127.0.0.1;Database=hongfeng;User ID=root;Password=123456;CharSet=utf8;port=3306;";
+                    "Data Source=127.0.0.1;Database=test;User ID=root;Password=123456;CharSet=utf8;port=3306;";
                 SqlSugarClient db = new SqlSugarClient(
                     new ConnectionConfig()
                     {
