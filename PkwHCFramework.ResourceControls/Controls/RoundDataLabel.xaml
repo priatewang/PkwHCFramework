@@ -1,0 +1,140 @@
+﻿<UserControl
+    x:Class="PkwHCFramework.ResourceControls.Controls.RoundDataLabel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:PkwHCFramework.ResourceControls.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="100"
+    d:DesignWidth="100"
+    mc:Ignorable="d">
+    <UserControl.Triggers>
+        <EventTrigger RoutedEvent="Loaded">
+            <BeginStoryboard>
+                <Storyboard>
+                    <DoubleAnimation
+                        RepeatBehavior="Forever"
+                        Storyboard.TargetName="rt"
+                        Storyboard.TargetProperty="Angle"
+                        From="0"
+                        To="360"
+                        Duration="0:0:4" />
+                    <DoubleAnimation
+                        RepeatBehavior="Forever"
+                        Storyboard.TargetName="rt1"
+                        Storyboard.TargetProperty="Angle"
+                        From="0"
+                        To="-360"
+                        Duration="0:0:7" />
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </UserControl.Triggers>
+    <Viewbox>
+        <Grid
+            Name="root"
+            Width="100"
+            Height="100">
+            <Border
+                Margin="10"
+                BorderThickness="1"
+                CornerRadius="1000">
+                <Border.BorderBrush>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Offset="0" Color="#995AF6FE" />
+                        <GradientStop Offset="0.5" Color="#0000" />
+                    </LinearGradientBrush>
+                </Border.BorderBrush>
+            </Border>
+            <Border
+                Margin="15"
+                BorderThickness="1"
+                CornerRadius="1000">
+                <Border.BorderBrush>
+                    <LinearGradientBrush StartPoint="1,0" EndPoint="0,1">
+                        <GradientStop Offset="0" Color="#285C90" />
+                        <GradientStop Offset="0.5" Color="#22285C90" />
+                        <GradientStop Offset="1" Color="#285C90" />
+                    </LinearGradientBrush>
+                </Border.BorderBrush>
+            </Border>
+            <Border Margin="18" CornerRadius="1000">
+                <Border.Background>
+                    <RadialGradientBrush>
+                        <GradientStop Offset="0.8" Color="#11285C90" />
+                        <GradientStop Offset="1" Color="#44285C90" />
+                    </RadialGradientBrush>
+                </Border.Background>
+            </Border>
+            <Path
+                Margin="22"
+                Data="M0 28A28 28 0 0 1 28 0"
+                RenderTransformOrigin="0.5,0.5"
+                StrokeEndLineCap="Round"
+                StrokeStartLineCap="Round"
+                StrokeThickness="5">
+                <Path.RenderTransform>
+                    <RotateTransform x:Name="rt" Angle="0" />
+                </Path.RenderTransform>
+                <Path.Stroke>
+                    <LinearGradientBrush StartPoint="0,1" EndPoint="1,0">
+                        <GradientStop Offset="0" Color="#4FCCFF" />
+                        <GradientStop Offset="1" Color="#402876" />
+                    </LinearGradientBrush>
+                </Path.Stroke>
+            </Path>
+
+            <Path
+                Margin="13"
+                Data="M0 37A37 37 0 0 1 37 0"
+                RenderTransformOrigin="0.5,0.5"
+                Stroke="#00CFF8"
+                StrokeDashArray="4,3,8,3,30"
+                StrokeThickness="1">
+                <Path.RenderTransform>
+                    <RotateTransform x:Name="rt1" Angle="90" />
+                </Path.RenderTransform>
+            </Path>
+
+            <Border
+                Margin="28"
+                BorderThickness="1"
+                CornerRadius="100">
+                <Border.Background>
+                    <RadialGradientBrush>
+                        <GradientStop Offset="0.7" Color="#00285C90" />
+                        <GradientStop Offset="1" Color="#66285C90" />
+                    </RadialGradientBrush>
+                </Border.Background>
+                <Border.BorderBrush>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Offset="0" Color="#285C90" />
+                        <GradientStop Offset="0.5" Color="#22285C90" />
+                        <GradientStop Offset="1" Color="#285C90" />
+                    </LinearGradientBrush>
+                </Border.BorderBrush>
+            </Border>
+            <Ellipse
+                Margin="0"
+                Stroke="#2200CFF8"
+                StrokeDashArray="0.2,0.4"
+                StrokeThickness="8" />
+
+            <TextBlock
+                Margin="0,37,0,0"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Foreground="White">
+                <Run Text="{Binding Value, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                <Run FontSize="8" Text="%" />
+            </TextBlock>
+            <TextBlock
+                Margin="0,20,0,0"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                FontSize="8"
+                Foreground="#4FFF"
+                Text="{Binding Header, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+        </Grid>
+    </Viewbox>
+</UserControl>

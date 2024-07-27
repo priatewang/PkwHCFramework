@@ -40,7 +40,58 @@
         <Setter Property="FontSize" Value="{DynamicResource SubHeadFontSize}" />
     </Style>
 
+    <Style x:Key="VisualAreaGroupStyle" TargetType="GroupBox">
+        <Setter Property="Margin" Value="5,5" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="GroupBox">
+                    <Grid>
+                        <Grid.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Offset="0" Color="#1000" />
+                                <GradientStop Offset="0.7" Color="#0000" />
+                            </LinearGradientBrush>
+                        </Grid.Background>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30" />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <Border
+                            Height="1"
+                            Margin="0,0,0,3"
+                            VerticalAlignment="Bottom">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Offset="0" Color="#9900CFF8" />
+                                    <GradientStop Offset="1" Color="Transparent" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                        </Border>
+                        <Path
+                            VerticalAlignment="Bottom"
+                            Data="M0 0 3 3 30 3 33 0"
+                            Fill="#00CFF8" />
+                        <Path
+                            Width="15"
+                            Height="15"
+                            Margin="5,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Data="{StaticResource DataGeometry}"
+                            Fill="#00CFF8"
+                            Stretch="Uniform" />
 
+                        <ContentPresenter
+                            Margin="25,0,0,0"
+                            VerticalAlignment="Center"
+                            ContentSource="Header"
+                            TextBlock.Foreground="#8800CFF8" />
+                        <ContentPresenter Grid.Row="1" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
 
 
 </ResourceDictionary>

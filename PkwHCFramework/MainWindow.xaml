@@ -49,9 +49,15 @@
                     hc:IconElement.Height="25"
                     hc:IconElement.Width="25"
                     Background="Transparent"
-                    Style="{StaticResource ButtonDefault}" Click="Button_Click" />
+                    Click="Button_Click"
+                    Style="{StaticResource ButtonDefault}" />
             </Grid>
-            <Image HorizontalAlignment="Left" Height="36" Margin="17,10,0,0" VerticalAlignment="Top" Width="36"/>
+            <Image
+                Width="36"
+                Height="36"
+                Margin="17,10,0,0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top" />
         </Grid>
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
@@ -90,7 +96,7 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
             </StackPanel>
-            <ContentControl Grid.Column="1" />
+            <ContentControl Grid.Column="1" Content="{Binding CurrentPage}" />
         </Grid>
     </Grid>
 </Window>
