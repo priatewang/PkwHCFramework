@@ -12,6 +12,9 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using LiveCharts;
+using LiveCharts.Configurations;
+using PkwHCFramework.Models;
 
 namespace PkwHCFramework.Pages
 {
@@ -22,6 +25,11 @@ namespace PkwHCFramework.Pages
     {
         public HomePage()
         {
+            var config = Mappers
+                .Xy<DataModel>()
+                .X(model => (double)model.DataX)
+                .Y(model => model.Value);
+            Charting.For<DataModel>(config);
             InitializeComponent();
         }
     }

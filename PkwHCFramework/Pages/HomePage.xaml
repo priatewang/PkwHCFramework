@@ -8,18 +8,11 @@
     xmlns:local="clr-namespace:PkwHCFramework.Pages"
     xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    d:DesignHeight="1000"
-    d:DesignWidth="1920"
+    d:DesignHeight="940"
+    d:DesignWidth="1765"
     DataContext="{Binding Source={StaticResource Locator}, Path=Home}"
     mc:Ignorable="d">
     <Grid Background="#FF04152F">
-        <TextBlock
-            Margin="28,10,0,0"
-            HorizontalAlignment="Left"
-            VerticalAlignment="Top"
-            Style="{StaticResource LargeTitle}"
-            Text="主页"
-            TextWrapping="Wrap" />
         <GroupBox
             Width="422"
             Height="197"
@@ -48,7 +41,19 @@
             Header="产量趋势"
             Style="{StaticResource VisualAreaGroupStyle}">
             <Grid>
-                <lvc:CartesianChart Margin="0,31,0,0" />
+                <lvc:CartesianChart Margin="0,31,0,0">
+                    <lvc:CartesianChart.Series>
+                        <!--<lvc:LineSeries Title="产量" Values="{Binding OutputValues}" />-->
+                        <lvc:LineSeries Title="产量" />
+                    </lvc:CartesianChart.Series>
+                    <lvc:CartesianChart.AxisX>
+                        <lvc:Axis Title="月份">
+                            <lvc:Axis.Separator>
+                                <lvc:Separator Step="1" StrokeThickness="0" />
+                            </lvc:Axis.Separator>
+                        </lvc:Axis>
+                    </lvc:CartesianChart.AxisX>
+                </lvc:CartesianChart>
                 <hc:ButtonGroup
                     Width="120"
                     Margin="0,10,12,0"
@@ -61,22 +66,481 @@
                         Background="#999"
                         Content="年"
                         Foreground="White"
-                        IsChecked="{Binding Check1}" />
+                        IsChecked="True" />
                     <RadioButton
                         MaxHeight="21"
                         Background="#999"
                         Content="月"
-                        Foreground="White"
-                        IsChecked="{Binding Check2}" />
+                        Foreground="White" />
                     <RadioButton
                         MaxHeight="21"
                         Background="#999"
                         Content="日"
-                        Foreground="White"
-                        IsChecked="{Binding Check3}" />
+                        Foreground="White" />
                 </hc:ButtonGroup>
             </Grid>
         </GroupBox>
+        <controls:StatusTimeChart
+            Width="756"
+            Height="114"
+            Margin="480,772,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            FontSize="20"
+            Foreground="White"
+            ItemsSource="{Binding StatusTimes}">
+            <controls:StatusTimeChart.Statuses>
+                <controls:StatusItem
+                    ShowColor="LightGray"
+                    Status="Offline"
+                    Text="离线" />
+                <controls:StatusItem
+                    ShowColor="#FFD400"
+                    Status="Wait"
+                    Text="停机" />
+                <controls:StatusItem
+                    ShowColor="#3DD573 "
+                    Status="Run"
+                    Text="运行" />
+                <controls:StatusItem
+                    ShowColor="Red"
+                    Status="Failt"
+                    Text="故障" />
+            </controls:StatusTimeChart.Statuses>
+        </controls:StatusTimeChart>
+        <GroupBox
+            Width="422"
+            Height="270"
+            Margin="28,637,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Header="能耗统计"
+            Style="{StaticResource VisualAreaGroupStyle}">
+            <Grid>
+                <lvc:CartesianChart Margin="0,31,0,0">
+                    <lvc:CartesianChart.Series>
+                        <lvc:LineSeries />
+                        <!--<lvc:LineSeries Values="{Binding EnergyValues}" />-->
+                    </lvc:CartesianChart.Series>
+                    <lvc:CartesianChart.AxisX>
+                        <lvc:Axis Title="月份">
+                            <lvc:Axis.Separator>
+                                <lvc:Separator Step="1" StrokeThickness="0" />
+                            </lvc:Axis.Separator>
+                        </lvc:Axis>
+                    </lvc:CartesianChart.AxisX>
+                </lvc:CartesianChart>
+                <hc:ButtonGroup
+                    Width="120"
+                    Margin="0,10,12,0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    Orientation="Horizontal"
+                    Style="{StaticResource ButtonGroupSolid}">
+                    <RadioButton
+                        MaxHeight="21"
+                        Background="#999"
+                        Content="年"
+                        Foreground="White"
+                        IsChecked="True" />
+                    <RadioButton
+                        MaxHeight="21"
+                        Background="#999"
+                        Content="月"
+                        Foreground="White" />
+                    <RadioButton
+                        MaxHeight="21"
+                        Background="#999"
+                        Content="日"
+                        Foreground="White" />
+                </hc:ButtonGroup>
+            </Grid>
+        </GroupBox>
+        <GroupBox
+            Width="378"
+            Height="248"
+            Margin="1341,648,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Header="告警信息"
+            Style="{StaticResource VisualAreaGroupStyle}">
+            <DataGrid Margin="0,0,0,0" d:ItemsSource="{d:SampleData ItemCount=5}" />
+        </GroupBox>
+
+        <GroupBox
+            Width="378"
+            Height="210"
+            Margin="1341,395,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Header="状态控制"
+            Style="{StaticResource VisualAreaGroupStyle}">
+            <UniformGrid>
+
+                <controls:SwitchControl
+                    Width="146"
+                    Height="59"
+                    Margin="29,21,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Icon="{StaticResource EmergencyStopGeometry}"
+                    IconBrush="Red"
+                    Text="紧急停止" />
+                <controls:SwitchControl
+                    Width="146"
+                    Height="59"
+                    Margin="29,21,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Icon="{StaticResource SwitchGeometry}"
+                    Text="开关" />
+                <controls:SwitchControl
+                    Width="146"
+                    Height="59"
+                    Margin="29,21,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Icon="{StaticResource SwitchGeometry}"
+                    Text="上电" />
+                <controls:SwitchControl
+                    Width="146"
+                    Height="59"
+                    Margin="29,21,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Icon="{StaticResource SwitchGeometry}"
+                    Text="复位" />
+            </UniformGrid>
+        </GroupBox>
+        <GroupBox
+            Width="378"
+            Height="210"
+            Margin="1341,137,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Header="数据监控"
+            Style="{StaticResource VisualAreaGroupStyle}">
+            <!--  点位统计  -->
+            <Grid>
+
+                <StackPanel
+                    Margin="31,19,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Orientation="Horizontal">
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        Panel.ZIndex="10"
+                        FontSize="11"
+                        Foreground="#91DBDB"
+                        Text="温度1" />
+                    <Border
+                        Width="90"
+                        Height="24"
+                        Margin="-30,0,15,0"
+                        BorderThickness="0,1">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Offset="0" Color="Transparent" />
+                                <GradientStop Offset="0.5" Color="#331FDCF5" />
+                                <GradientStop Offset="1" Color="Transparent" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Border.BorderBrush>
+                            <RadialGradientBrush Center="0.5,1" GradientOrigin="0.5,1" RadiusX="0.8">
+                                <GradientStop Offset="0" Color="#1FDCF5" />
+                                <GradientStop Offset="0.5" Color="Transparent" />
+                            </RadialGradientBrush>
+                        </Border.BorderBrush>
+
+                        <TextBlock
+                            Margin="47,0,0,0"
+                            VerticalAlignment="Center"
+                            FontSize="14"
+                            Foreground="#1FDCF5"
+                            Text="90 ℃" />
+
+                    </Border>
+
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontSize="11"
+                        Foreground="#91DBDB"
+                        Text="温度2" />
+                    <Border
+                        Width="90"
+                        Height="24"
+                        Margin="-30,0,15,0"
+                        BorderThickness="0,0,0,1">
+                        <Border.BorderBrush>
+                            <RadialGradientBrush Center="0.5,1" GradientOrigin="0.5,1" RadiusX="0.8">
+                                <GradientStop Offset="0" Color="Yellow" />
+                                <GradientStop Offset="0.5" Color="Transparent" />
+                            </RadialGradientBrush>
+                        </Border.BorderBrush>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Offset="0" Color="Transparent" />
+                                <GradientStop Offset="0.5" Color="#33FFFF00" />
+                                <GradientStop Offset="1" Color="Transparent" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <TextBlock
+                            Margin="0,0,0,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            FontSize="14"
+                            Foreground="Orange"
+                            Text="92℃" />
+                    </Border>
+
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontSize="11"
+                        Foreground="#91DBDB"
+                        Text="温度3" />
+                    <Border
+                        Width="90"
+                        Height="24"
+                        Margin="-30,0,5,0"
+                        BorderThickness="0,0,0,1">
+                        <Border.BorderBrush>
+                            <RadialGradientBrush Center="0.5,1" GradientOrigin="0.5,1" RadiusX="0.8">
+                                <GradientStop Offset="0" Color="#D14646" />
+                                <GradientStop Offset="0.5" Color="Transparent" />
+                            </RadialGradientBrush>
+                        </Border.BorderBrush>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Offset="0" Color="Transparent" />
+                                <GradientStop Offset="0.5" Color="#33D14646" />
+                                <GradientStop Offset="1" Color="Transparent" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <TextBlock
+                            Margin="0,0,0,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            FontSize="14"
+                            Foreground="#D14646"
+                            Text="89℃" />
+                    </Border>
+                </StackPanel>
+                <StackPanel
+                    Margin="31,128,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Orientation="Horizontal">
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        Panel.ZIndex="10"
+                        FontSize="11"
+                        Foreground="#91DBDB"
+                        Text="能耗  " />
+                    <Border
+                        Width="90"
+                        Height="24"
+                        Margin="-30,0,15,0"
+                        BorderThickness="0,1">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Offset="0" Color="Transparent" />
+                                <GradientStop Offset="0.5" Color="#331FDCF5" />
+                                <GradientStop Offset="1" Color="Transparent" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Border.BorderBrush>
+                            <RadialGradientBrush Center="0.5,1" GradientOrigin="0.5,1" RadiusX="0.8">
+                                <GradientStop Offset="0" Color="#1FDCF5" />
+                                <GradientStop Offset="0.5" Color="Transparent" />
+                            </RadialGradientBrush>
+                        </Border.BorderBrush>
+
+                        <TextBlock
+                            Margin="47,0,0,0"
+                            VerticalAlignment="Center"
+                            FontSize="14"
+                            Foreground="#1FDCF5"
+                            Text="123kwh" />
+
+                    </Border>
+
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontSize="11"
+                        Foreground="#91DBDB"
+                        Text="功率  " />
+                    <Border
+                        Width="90"
+                        Height="24"
+                        Margin="-30,0,15,0"
+                        BorderThickness="0,0,0,1">
+                        <Border.BorderBrush>
+                            <RadialGradientBrush Center="0.5,1" GradientOrigin="0.5,1" RadiusX="0.8">
+                                <GradientStop Offset="0" Color="Yellow" />
+                                <GradientStop Offset="0.5" Color="Transparent" />
+                            </RadialGradientBrush>
+                        </Border.BorderBrush>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Offset="0" Color="Transparent" />
+                                <GradientStop Offset="0.5" Color="#33FFFF00" />
+                                <GradientStop Offset="1" Color="Transparent" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <TextBlock
+                            Margin="0,0,0,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            FontSize="14"
+                            Foreground="Orange"
+                            Text="2000w" />
+                    </Border>
+
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontSize="11"
+                        Foreground="#91DBDB"
+                        Text="电压  " />
+                    <Border
+                        Width="90"
+                        Height="24"
+                        Margin="-30,0,5,0"
+                        BorderThickness="0,0,0,1">
+                        <Border.BorderBrush>
+                            <RadialGradientBrush Center="0.5,1" GradientOrigin="0.5,1" RadiusX="0.8">
+                                <GradientStop Offset="0" Color="#D14646" />
+                                <GradientStop Offset="0.5" Color="Transparent" />
+                            </RadialGradientBrush>
+                        </Border.BorderBrush>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Offset="0" Color="Transparent" />
+                                <GradientStop Offset="0.5" Color="#33D14646" />
+                                <GradientStop Offset="1" Color="Transparent" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <TextBlock
+                            Margin="0,0,0,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            FontSize="14"
+                            Foreground="#D14646"
+                            Text="221V" />
+                    </Border>
+                </StackPanel>
+                <StackPanel
+                    Margin="31,74,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Orientation="Horizontal">
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        Panel.ZIndex="10"
+                        FontSize="11"
+                        Foreground="#91DBDB"
+                        Text="温度4" />
+                    <Border
+                        Width="90"
+                        Height="24"
+                        Margin="-30,0,15,0"
+                        BorderThickness="0,1">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Offset="0" Color="Transparent" />
+                                <GradientStop Offset="0.5" Color="#331FDCF5" />
+                                <GradientStop Offset="1" Color="Transparent" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Border.BorderBrush>
+                            <RadialGradientBrush Center="0.5,1" GradientOrigin="0.5,1" RadiusX="0.8">
+                                <GradientStop Offset="0" Color="#1FDCF5" />
+                                <GradientStop Offset="0.5" Color="Transparent" />
+                            </RadialGradientBrush>
+                        </Border.BorderBrush>
+
+                        <TextBlock
+                            Margin="47,0,0,0"
+                            VerticalAlignment="Center"
+                            FontSize="14"
+                            Foreground="#1FDCF5"
+                            Text="90 ℃" />
+
+                    </Border>
+
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontSize="11"
+                        Foreground="#91DBDB"
+                        Text="温度5" />
+                    <Border
+                        Width="90"
+                        Height="24"
+                        Margin="-30,0,15,0"
+                        BorderThickness="0,0,0,1">
+                        <Border.BorderBrush>
+                            <RadialGradientBrush Center="0.5,1" GradientOrigin="0.5,1" RadiusX="0.8">
+                                <GradientStop Offset="0" Color="Yellow" />
+                                <GradientStop Offset="0.5" Color="Transparent" />
+                            </RadialGradientBrush>
+                        </Border.BorderBrush>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Offset="0" Color="Transparent" />
+                                <GradientStop Offset="0.5" Color="#33FFFF00" />
+                                <GradientStop Offset="1" Color="Transparent" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <TextBlock
+                            Margin="0,0,0,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            FontSize="14"
+                            Foreground="Orange"
+                            Text="92℃" />
+                    </Border>
+
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontSize="11"
+                        Foreground="#91DBDB"
+                        Text="温度6" />
+                    <Border
+                        Width="90"
+                        Height="24"
+                        Margin="-30,0,5,0"
+                        BorderThickness="0,0,0,1">
+                        <Border.BorderBrush>
+                            <RadialGradientBrush Center="0.5,1" GradientOrigin="0.5,1" RadiusX="0.8">
+                                <GradientStop Offset="0" Color="#D14646" />
+                                <GradientStop Offset="0.5" Color="Transparent" />
+                            </RadialGradientBrush>
+                        </Border.BorderBrush>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Offset="0" Color="Transparent" />
+                                <GradientStop Offset="0.5" Color="#33D14646" />
+                                <GradientStop Offset="1" Color="Transparent" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <TextBlock
+                            Margin="0,0,0,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            FontSize="14"
+                            Foreground="#D14646"
+                            Text="89℃" />
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+        <TextBlock
+            Margin="690,34,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Style="{StaticResource MainTitle}"
+            Text="XX设备数字化控制系统"
+            TextWrapping="Wrap" />
 
     </Grid>
 </UserControl>
