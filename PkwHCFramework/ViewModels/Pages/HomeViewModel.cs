@@ -15,6 +15,7 @@ namespace PkwHCFramework.ViewModels.Pages
         private List<StatusTimeItem> _statusTimes;
         private ChartValues<DataModel> _outputValues;
         private ChartValues<DataModel> _energyValues;
+        private List<AlarmModel> _alarms;
 
         public List<StatusTimeItem> StatusTimes
         {
@@ -33,6 +34,12 @@ namespace PkwHCFramework.ViewModels.Pages
         {
             get { return _energyValues; }
             set { SetProperty(ref _energyValues, value); }
+        }
+
+        public List<AlarmModel> Alarms
+        {
+            get { return _alarms; }
+            set { SetProperty(ref _alarms, value); }
         }
 
         public HomeViewModel()
@@ -63,6 +70,7 @@ namespace PkwHCFramework.ViewModels.Pages
                 }
             );
             StatusTimes = items;
+
             OutputValues = new ChartValues<DataModel>();
             //产量数据，生成12个月的产量模拟数据
             for (int i = 0; i < 12; i++)
@@ -81,6 +89,24 @@ namespace PkwHCFramework.ViewModels.Pages
                 value.Value = new Random().Next(1000, 2000);
                 EnergyValues.Add(value);
             }
+
+            Alarms = new List<AlarmModel>();
+            Alarms.Add(
+                new AlarmModel()
+                {
+                    Name = "紧急停止",
+                    Time = DateTime.Now,
+                    Level = 1
+                }
+            );
+            Alarms.Add(
+                new AlarmModel()
+                {
+                    Name = "开启",
+                    Time = DateTime.Now,
+                    Level = 3
+                }
+            );
         }
 
         public override void PageActiving(object sender, EventArgs e)

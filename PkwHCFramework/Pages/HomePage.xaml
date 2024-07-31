@@ -164,7 +164,19 @@
             VerticalAlignment="Top"
             Header="告警信息"
             Style="{StaticResource VisualAreaGroupStyle}">
-            <DataGrid Margin="0,0,0,0" d:ItemsSource="{d:SampleData ItemCount=5}" />
+            <DataGrid
+                Margin="0,0,0,0"
+                d:ItemsSource="{d:SampleData ItemCount=5}"
+                AutoGenerateColumns="False"
+                Background="Transparent" 
+                ItemsSource="{Binding Alarms}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Binding="{Binding Num}" Header="序号" />
+                    <DataGridTextColumn Binding="{Binding Name}" Header="告警信息" />
+                    <DataGridTextColumn Binding="{Binding Level}" Header="告警等级" />
+                    <DataGridTextColumn Binding="{Binding Time}" Header="时间" />
+                </DataGrid.Columns>
+            </DataGrid>
         </GroupBox>
 
         <GroupBox
