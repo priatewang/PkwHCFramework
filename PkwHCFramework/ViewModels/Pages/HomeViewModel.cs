@@ -4,7 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using LiveCharts;
+using PkwDevFramework.Common;
 using PkwDevFramework.WpfMvvm;
+using PkwHCFramework.Entity;
 using PkwHCFramework.Models;
 using PkwHCFramework.ResourceControls.Controls;
 
@@ -16,6 +18,8 @@ namespace PkwHCFramework.ViewModels.Pages
         private ChartValues<DataModel> _outputValues;
         private ChartValues<DataModel> _energyValues;
         private List<AlarmModel> _alarms;
+
+        private Repository<Alarm> _alarmRepository;
 
         public List<StatusTimeItem> StatusTimes
         {
@@ -42,8 +46,9 @@ namespace PkwHCFramework.ViewModels.Pages
             set { SetProperty(ref _alarms, value); }
         }
 
-        public HomeViewModel()
+        public HomeViewModel(Repository<Alarm> alarmRepository)
         {
+            _alarmRepository = alarmRepository;
             Initialize();
         }
 

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Autofac;
 using PkwDevFramework.Common;
 using PkwDevFramework.WpfMvvm;
+using PkwHCFramework.Entity;
 using PkwHCFramework.ViewModels.Pages;
 using SqlSugar;
 
@@ -25,13 +26,12 @@ namespace PkwHCFramework.ViewModels
             //数据库注册
             builder.Register<ISqlSugarClient>(context =>
             {
-                var connectionString =
-                    "Data Source=127.0.0.1;Database=test;User ID=root;Password=123456;CharSet=utf8;port=3306;";
+                var connectionString = "DataSource=mydatabase.db;Version=3;";
                 SqlSugarClient db = new SqlSugarClient(
                     new ConnectionConfig()
                     {
                         ConnectionString = connectionString,
-                        DbType = DbType.MySql,
+                        DbType = DbType.Sqlite,
                         IsAutoCloseConnection = true,
                     }
                 );
@@ -40,6 +40,7 @@ namespace PkwHCFramework.ViewModels
                     //Console.WriteLine($"{DateTime.Now.ToString()}--sql语句：{sql}");
                     //Console.WriteLine("-------------------------------------");
                 };
+
                 return db;
             });
             //注册仓储
@@ -51,6 +52,7 @@ namespace PkwHCFramework.ViewModels
             builder.RegisterType<HomeViewModel>();
             builder.RegisterType<DataMonitorViewModel>();
             //注册Page
+            builder.RegisterType<AlarmManagementViewModel>();
 
             //创建Ioc容器
             IocContainer.SetContainer(builder.Build());
@@ -71,6 +73,10 @@ namespace PkwHCFramework.ViewModels
         public DataMonitorViewModel DataMonitor
         {
             get { return IocContainer.Resolve<DataMonitorViewModel>(); }
+        }
+        public AlarmManagementViewModel AlarmManagement
+        {
+            get { return IocContainer.Resolve<AlarmManagementViewModel>(); }
         }
 
         #endregion
