@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using CommunityToolkit.Mvvm.Input;
+using HandyControl.Data;
 using PkwDevFramework.Common;
 using PkwDevFramework.WpfMvvm;
 using PkwHCFramework.Entity;
@@ -15,20 +16,41 @@ namespace PkwHCFramework.ViewModels.Pages
     {
         private Repository<Alarm> _repository;
         private List<Alarm> _alarms;
+        private int _selectedLevel = 0;
+        private int _selectedStatus = 0;
+        private DateTime _startTime = default(DateTime);
+        private DateTime _endTime = default;
+        private int _pageCount;
 
-        public List<string> Levels { get; set; } = new List<string> { "提示", "一般告警", "严重告警" };
-        public List<string> Statuses { get; set; } = new List<string> { "报警中", "已处理", "忽略" };
+        public List<string> Levels { get; set; } = new List<string> { "", "提示", "一般告警", "严重告警" };
+        public List<string> Statuses { get; set; } = new List<string> { "", "报警中", "已处理", "忽略" };
 
-        public int SelectedLevel { get; set; } = -1;
-
-        public int SelectedStatus { get; set; } = -1;
-
-        public DateTime StartTime { get; set; } = default(DateTime);
-
-        public DateTime EndTime { get; set; } = default;
-
+        public int SelectedLevel
+        {
+            get { return _selectedLevel; }
+            set { SetProperty(ref _selectedLevel, value); }
+        }
+        public int SelectedStatus
+        {
+            get { return _selectedStatus; }
+            set { SetProperty(ref _selectedStatus, value); }
+        }
+        public DateTime StartTime
+        {
+            get { return _startTime; }
+            set { SetProperty(ref _startTime, value); }
+        }
+        public DateTime EndTime
+        {
+            get { return _endTime; }
+            set { SetProperty(ref _endTime, value); }
+        }
         public int PageIndex { get; set; } = 1;
-        public int PageCount { get; set; }
+        public int PageCount
+        {
+            get { return _pageCount; }
+            set { SetProperty(ref _pageCount, value); }
+        }
 
         public List<Alarm> Alarms
         {
@@ -37,9 +59,9 @@ namespace PkwHCFramework.ViewModels.Pages
         }
 
         public ICommand PageUpdatedCmd =>
-            new RelayCommand<object>(o =>
+            new RelayCommand<FunctionEventArgs<int>>(args =>
             {
-                Search();
+                Search(args.Info);
             });
 
         public ICommand SearchCmd =>
@@ -48,6 +70,15 @@ namespace PkwHCFramework.ViewModels.Pages
                 Search();
             });
 
+        public ICommand ClearCmd =>
+            new RelayCommand<object>(o =>
+            {
+                SelectedLevel = 0;
+                SelectedStatus = 0;
+                StartTime = default;
+                EndTime = default;
+                Search();
+            });
         public ICommand AlarmDealCmd => new RelayCommand<object>(o => { });
 
         public ICommand IgnoreCmd => new RelayCommand<object>(o => { });
@@ -58,17 +89,20 @@ namespace PkwHCFramework.ViewModels.Pages
             Search();
         }
 
-        void Search()
+        void Search(int index = 1)
         {
+            int total = 0;
+            int pageCount = 0;
             Alarms = _repository
                 .AsQueryable()
-                .WhereIF(SelectedLevel > -1, w => w.Level == (SelectedLevel + 1))
-                .WhereIF(SelectedStatus > -1, w => w.Status == SelectedStatus)
+                .WhereIF(SelectedLevel > 0, w => w.Level == SelectedLevel)
+                .WhereIF(SelectedStatus > 0, w => w.Status == SelectedStatus)
                 .WhereIF(
                     StartTime != default && EndTime != default,
                     w => w.AlarmTime >= StartTime && w.AlarmTime < EndTime
                 )
-                .ToPageList(PageIndex, 20);
+                .ToPageList(index, 10, ref total, ref pageCount);
+            PageCount = pageCount;
         }
     }
 }

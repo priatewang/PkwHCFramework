@@ -26,7 +26,7 @@ namespace PkwHCFramework.ViewModels
             //数据库注册
             builder.Register<ISqlSugarClient>(context =>
             {
-                var connectionString = "DataSource=mydatabase.db;Version=3;";
+                var connectionString = "Data Source=mydatabase.db;";
                 SqlSugarClient db = new SqlSugarClient(
                     new ConnectionConfig()
                     {

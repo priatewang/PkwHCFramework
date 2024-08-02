@@ -18,13 +18,19 @@
             Style="{StaticResource LargeTitle}"
             Text="告警管理"
             TextWrapping="Wrap" />
-        <DataGrid Margin="120,167,28,75" d:ItemsSource="{d:SampleData ItemCount=5}" ItemsSource="{Binding Alarms}" >
+        <DataGrid
+            Margin="120,167,28,75"
+            d:ItemsSource="{d:SampleData ItemCount=5}"
+            AutoGenerateColumns="False"
+            ItemsSource="{Binding Alarms}">
             <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding DeviceId}" Header="设备编号" />
-                <DataGridTextColumn Binding="{Binding DeviceName}" Header="设备名称" />
-                <DataGridTextColumn Binding="{Binding AlarmLevel}" Header="告警等级" />
-                <DataGridTextColumn Binding="{Binding AlarmStatus}" Header="告警状态" />
-                <DataGridTextColumn Binding="{Binding AlarmTime}" Header="告警时间" />
+                <DataGridTextColumn Binding="{Binding Id}" Header="设备编号" />
+                <DataGridTextColumn Binding="{Binding Name}" Header="设备名称" />
+                <DataGridTextColumn Binding="{Binding Level}" Header="告警等级" />
+                <DataGridTextColumn Binding="{Binding Status}" Header="告警状态" />
+                <DataGridTextColumn Binding="{Binding AlarmTime, StringFormat=yyyy-MM-dd HH:mm:ss}" Header="告警时间" />
+                <DataGridTextColumn Binding="{Binding HandlePerson}" Header="处理人" />
+                <DataGridTextColumn Binding="{Binding HandleTime, StringFormat=yyyy-MM-dd HH:mm:ss}" Header="处理时间" />
             </DataGrid.Columns>
         </DataGrid>
         <hc:Pagination
@@ -41,16 +47,17 @@
             </hc:Interaction.Triggers>
         </hc:Pagination>
         <GroupBox
-            Width="780"
+            Width="867"
             Height="112"
             Margin="0,50,308,0"
             HorizontalAlignment="Right"
             VerticalAlignment="Top"
+            BorderThickness="1"
             Header="筛选"
-            Style="{StaticResource VisualAreaGroupStyle}">
+            Style="{StaticResource GroupBoxOriginal}">
             <StackPanel Orientation="Horizontal">
                 <ComboBox
-                    Width="191"
+                    Width="170"
                     VerticalAlignment="Center"
                     hc:TitleElement.Title="告警等级"
                     hc:TitleElement.TitlePlacement="Left"
@@ -58,7 +65,7 @@
                     SelectedIndex="{Binding SelectedLevel}"
                     Style="{StaticResource ComboBoxExtend}" />
                 <ComboBox
-                    Width="191"
+                    Width="170"
                     Margin="5,0"
                     VerticalAlignment="Center"
                     hc:TitleElement.Title="告警状态"
@@ -71,15 +78,22 @@
                     VerticalAlignment="Center"
                     Text="时间：" />
                 <hc:DateTimePicker
-                    MinWidth="100"
+                    MinWidth="150"
                     VerticalAlignment="Center"
                     SelectedDateTime="{Binding StartTime}" />
                 <TextBlock
                     Margin="5,0"
                     VerticalAlignment="Center"
                     Text="-" />
-                <hc:DateTimePicker MinWidth="100" VerticalAlignment="Center" />
-                <Button Margin="20,0" Content="查询" />
+                <hc:DateTimePicker
+                    MinWidth="150"
+                    VerticalAlignment="Center"
+                    SelectedDateTime="{Binding EndTime}" />
+                <Button
+                    Margin="20,0,10,0"
+                    Command="{Binding SearchCmd}"
+                    Content="查询" />
+                <Button Command="{Binding ClearCmd}" Content="清空" />
             </StackPanel>
         </GroupBox>
         <GroupBox
@@ -88,8 +102,9 @@
             Margin="0,50,19,0"
             HorizontalAlignment="Right"
             VerticalAlignment="Top"
+            BorderThickness="1"
             Header="操作"
-            Style="{StaticResource VisualAreaGroupStyle}">
+            Style="{StaticResource GroupBoxOriginal}">
             <StackPanel Orientation="Horizontal">
 
                 <TextBlock
