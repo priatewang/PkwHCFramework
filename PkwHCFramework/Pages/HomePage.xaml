@@ -168,8 +168,17 @@
                 Margin="0,0,0,0"
                 d:ItemsSource="{d:SampleData ItemCount=5}"
                 AutoGenerateColumns="False"
-                Background="Transparent" 
+                Background="Transparent"
+                Foreground="White"
                 ItemsSource="{Binding Alarms}">
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <Setter Property="Background" Value="Transparent" />
+                        <Setter Property="BorderBrush" Value="Transparent" />
+                        <Setter Property="Foreground" Value="White" />
+                        <Setter Property="BorderThickness" Value="0" />
+                    </Style>
+                </DataGrid.RowStyle>
                 <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding Num}" Header="序号" />
                     <DataGridTextColumn Binding="{Binding Name}" Header="告警信息" />
@@ -212,7 +221,7 @@
                     Margin="29,21,0,0"
                     HorizontalAlignment="Left"
                     VerticalAlignment="Top"
-                    Icon="{StaticResource SwitchGeometry}"
+                    Icon="{StaticResource ElectricityGeometry}"
                     Text="上电" />
                 <controls:SwitchControl
                     Width="146"
@@ -220,7 +229,7 @@
                     Margin="29,21,0,0"
                     HorizontalAlignment="Left"
                     VerticalAlignment="Top"
-                    Icon="{StaticResource SwitchGeometry}"
+                    Icon="{StaticResource ResetGeometry}"
                     Text="复位" />
             </UniformGrid>
         </GroupBox>
