@@ -243,316 +243,94 @@
             Style="{StaticResource VisualAreaGroupStyle}">
             <!--  点位统计  -->
             <Grid>
-
-                <StackPanel
-                    Margin="31,19,0,0"
+                <controls:DataLabel
+                    Title="温度1"
+                    Height="26"
+                    Margin="41,22,0,0"
                     HorizontalAlignment="Left"
                     VerticalAlignment="Top"
-                    Orientation="Horizontal">
-                    <TextBlock
-                        VerticalAlignment="Center"
-                        Panel.ZIndex="10"
-                        FontSize="11"
-                        Foreground="#91DBDB"
-                        Text="温度1" />
-                    <Border
-                        Width="90"
-                        Height="24"
-                        Margin="-30,0,15,0"
-                        BorderThickness="0,1">
-                        <Border.Background>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                <GradientStop Offset="0" Color="Transparent" />
-                                <GradientStop Offset="0.5" Color="#331FDCF5" />
-                                <GradientStop Offset="1" Color="Transparent" />
-                            </LinearGradientBrush>
-                        </Border.Background>
-                        <Border.BorderBrush>
-                            <RadialGradientBrush Center="0.5,1" GradientOrigin="0.5,1" RadiusX="0.8">
-                                <GradientStop Offset="0" Color="#1FDCF5" />
-                                <GradientStop Offset="0.5" Color="Transparent" />
-                            </RadialGradientBrush>
-                        </Border.BorderBrush>
-
-                        <TextBlock
-                            Margin="47,0,0,0"
-                            VerticalAlignment="Center"
-                            FontSize="14"
-                            Foreground="#1FDCF5"
-                            Text="90 ℃" />
-
-                    </Border>
-
-                    <TextBlock
-                        VerticalAlignment="Center"
-                        FontSize="11"
-                        Foreground="#91DBDB"
-                        Text="温度2" />
-                    <Border
-                        Width="90"
-                        Height="24"
-                        Margin="-30,0,15,0"
-                        BorderThickness="0,0,0,1">
-                        <Border.BorderBrush>
-                            <RadialGradientBrush Center="0.5,1" GradientOrigin="0.5,1" RadiusX="0.8">
-                                <GradientStop Offset="0" Color="Yellow" />
-                                <GradientStop Offset="0.5" Color="Transparent" />
-                            </RadialGradientBrush>
-                        </Border.BorderBrush>
-                        <Border.Background>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                <GradientStop Offset="0" Color="Transparent" />
-                                <GradientStop Offset="0.5" Color="#33FFFF00" />
-                                <GradientStop Offset="1" Color="Transparent" />
-                            </LinearGradientBrush>
-                        </Border.Background>
-                        <TextBlock
-                            Margin="0,0,0,0"
-                            HorizontalAlignment="Right"
-                            VerticalAlignment="Center"
-                            FontSize="14"
-                            Foreground="Orange"
-                            Text="92℃" />
-                    </Border>
-
-                    <TextBlock
-                        VerticalAlignment="Center"
-                        FontSize="11"
-                        Foreground="#91DBDB"
-                        Text="温度3" />
-                    <Border
-                        Width="90"
-                        Height="24"
-                        Margin="-30,0,5,0"
-                        BorderThickness="0,0,0,1">
-                        <Border.BorderBrush>
-                            <RadialGradientBrush Center="0.5,1" GradientOrigin="0.5,1" RadiusX="0.8">
-                                <GradientStop Offset="0" Color="#D14646" />
-                                <GradientStop Offset="0.5" Color="Transparent" />
-                            </RadialGradientBrush>
-                        </Border.BorderBrush>
-                        <Border.Background>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                <GradientStop Offset="0" Color="Transparent" />
-                                <GradientStop Offset="0.5" Color="#33D14646" />
-                                <GradientStop Offset="1" Color="Transparent" />
-                            </LinearGradientBrush>
-                        </Border.Background>
-                        <TextBlock
-                            Margin="0,0,0,0"
-                            HorizontalAlignment="Right"
-                            VerticalAlignment="Center"
-                            FontSize="14"
-                            Foreground="#D14646"
-                            Text="89℃" />
-                    </Border>
-                </StackPanel>
-                <StackPanel
-                    Margin="31,128,0,0"
+                    BackgroundBrush="#331FDCF5"
+                    Unit="℃"
+                    ValueBrush="#1FDCF5"
+                    Value="100" />
+                <controls:DataLabel
+                    Title="温度1"
+                    Height="26"
+                    Margin="146,22,0,0"
                     HorizontalAlignment="Left"
                     VerticalAlignment="Top"
-                    Orientation="Horizontal">
-                    <TextBlock
-                        VerticalAlignment="Center"
-                        Panel.ZIndex="10"
-                        FontSize="11"
-                        Foreground="#91DBDB"
-                        Text="能耗  " />
-                    <Border
-                        Width="90"
-                        Height="24"
-                        Margin="-30,0,15,0"
-                        BorderThickness="0,1">
-                        <Border.Background>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                <GradientStop Offset="0" Color="Transparent" />
-                                <GradientStop Offset="0.5" Color="#331FDCF5" />
-                                <GradientStop Offset="1" Color="Transparent" />
-                            </LinearGradientBrush>
-                        </Border.Background>
-                        <Border.BorderBrush>
-                            <RadialGradientBrush Center="0.5,1" GradientOrigin="0.5,1" RadiusX="0.8">
-                                <GradientStop Offset="0" Color="#1FDCF5" />
-                                <GradientStop Offset="0.5" Color="Transparent" />
-                            </RadialGradientBrush>
-                        </Border.BorderBrush>
-
-                        <TextBlock
-                            Margin="47,0,0,0"
-                            VerticalAlignment="Center"
-                            FontSize="14"
-                            Foreground="#1FDCF5"
-                            Text="123kwh" />
-
-                    </Border>
-
-                    <TextBlock
-                        VerticalAlignment="Center"
-                        FontSize="11"
-                        Foreground="#91DBDB"
-                        Text="功率  " />
-                    <Border
-                        Width="90"
-                        Height="24"
-                        Margin="-30,0,15,0"
-                        BorderThickness="0,0,0,1">
-                        <Border.BorderBrush>
-                            <RadialGradientBrush Center="0.5,1" GradientOrigin="0.5,1" RadiusX="0.8">
-                                <GradientStop Offset="0" Color="Yellow" />
-                                <GradientStop Offset="0.5" Color="Transparent" />
-                            </RadialGradientBrush>
-                        </Border.BorderBrush>
-                        <Border.Background>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                <GradientStop Offset="0" Color="Transparent" />
-                                <GradientStop Offset="0.5" Color="#33FFFF00" />
-                                <GradientStop Offset="1" Color="Transparent" />
-                            </LinearGradientBrush>
-                        </Border.Background>
-                        <TextBlock
-                            Margin="0,0,0,0"
-                            HorizontalAlignment="Right"
-                            VerticalAlignment="Center"
-                            FontSize="14"
-                            Foreground="Orange"
-                            Text="2000w" />
-                    </Border>
-
-                    <TextBlock
-                        VerticalAlignment="Center"
-                        FontSize="11"
-                        Foreground="#91DBDB"
-                        Text="电压  " />
-                    <Border
-                        Width="90"
-                        Height="24"
-                        Margin="-30,0,5,0"
-                        BorderThickness="0,0,0,1">
-                        <Border.BorderBrush>
-                            <RadialGradientBrush Center="0.5,1" GradientOrigin="0.5,1" RadiusX="0.8">
-                                <GradientStop Offset="0" Color="#D14646" />
-                                <GradientStop Offset="0.5" Color="Transparent" />
-                            </RadialGradientBrush>
-                        </Border.BorderBrush>
-                        <Border.Background>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                <GradientStop Offset="0" Color="Transparent" />
-                                <GradientStop Offset="0.5" Color="#33D14646" />
-                                <GradientStop Offset="1" Color="Transparent" />
-                            </LinearGradientBrush>
-                        </Border.Background>
-                        <TextBlock
-                            Margin="0,0,0,0"
-                            HorizontalAlignment="Right"
-                            VerticalAlignment="Center"
-                            FontSize="14"
-                            Foreground="#D14646"
-                            Text="221V" />
-                    </Border>
-                </StackPanel>
-                <StackPanel
-                    Margin="31,74,0,0"
+                    BackgroundBrush="#33FFFF00"
+                    Unit="℃"
+                    Value="100" />
+                <controls:DataLabel
+                    Title="温度1"
+                    Height="26"
+                    Margin="250,22,0,0"
                     HorizontalAlignment="Left"
                     VerticalAlignment="Top"
-                    Orientation="Horizontal">
-                    <TextBlock
-                        VerticalAlignment="Center"
-                        Panel.ZIndex="10"
-                        FontSize="11"
-                        Foreground="#91DBDB"
-                        Text="温度4" />
-                    <Border
-                        Width="90"
-                        Height="24"
-                        Margin="-30,0,15,0"
-                        BorderThickness="0,1">
-                        <Border.Background>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                <GradientStop Offset="0" Color="Transparent" />
-                                <GradientStop Offset="0.5" Color="#331FDCF5" />
-                                <GradientStop Offset="1" Color="Transparent" />
-                            </LinearGradientBrush>
-                        </Border.Background>
-                        <Border.BorderBrush>
-                            <RadialGradientBrush Center="0.5,1" GradientOrigin="0.5,1" RadiusX="0.8">
-                                <GradientStop Offset="0" Color="#1FDCF5" />
-                                <GradientStop Offset="0.5" Color="Transparent" />
-                            </RadialGradientBrush>
-                        </Border.BorderBrush>
-
-                        <TextBlock
-                            Margin="47,0,0,0"
-                            VerticalAlignment="Center"
-                            FontSize="14"
-                            Foreground="#1FDCF5"
-                            Text="90 ℃" />
-
-                    </Border>
-
-                    <TextBlock
-                        VerticalAlignment="Center"
-                        FontSize="11"
-                        Foreground="#91DBDB"
-                        Text="温度5" />
-                    <Border
-                        Width="90"
-                        Height="24"
-                        Margin="-30,0,15,0"
-                        BorderThickness="0,0,0,1">
-                        <Border.BorderBrush>
-                            <RadialGradientBrush Center="0.5,1" GradientOrigin="0.5,1" RadiusX="0.8">
-                                <GradientStop Offset="0" Color="Yellow" />
-                                <GradientStop Offset="0.5" Color="Transparent" />
-                            </RadialGradientBrush>
-                        </Border.BorderBrush>
-                        <Border.Background>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                <GradientStop Offset="0" Color="Transparent" />
-                                <GradientStop Offset="0.5" Color="#33FFFF00" />
-                                <GradientStop Offset="1" Color="Transparent" />
-                            </LinearGradientBrush>
-                        </Border.Background>
-                        <TextBlock
-                            Margin="0,0,0,0"
-                            HorizontalAlignment="Right"
-                            VerticalAlignment="Center"
-                            FontSize="14"
-                            Foreground="Orange"
-                            Text="92℃" />
-                    </Border>
-
-                    <TextBlock
-                        VerticalAlignment="Center"
-                        FontSize="11"
-                        Foreground="#91DBDB"
-                        Text="温度6" />
-                    <Border
-                        Width="90"
-                        Height="24"
-                        Margin="-30,0,5,0"
-                        BorderThickness="0,0,0,1">
-                        <Border.BorderBrush>
-                            <RadialGradientBrush Center="0.5,1" GradientOrigin="0.5,1" RadiusX="0.8">
-                                <GradientStop Offset="0" Color="#D14646" />
-                                <GradientStop Offset="0.5" Color="Transparent" />
-                            </RadialGradientBrush>
-                        </Border.BorderBrush>
-                        <Border.Background>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                <GradientStop Offset="0" Color="Transparent" />
-                                <GradientStop Offset="0.5" Color="#33D14646" />
-                                <GradientStop Offset="1" Color="Transparent" />
-                            </LinearGradientBrush>
-                        </Border.Background>
-                        <TextBlock
-                            Margin="0,0,0,0"
-                            HorizontalAlignment="Right"
-                            VerticalAlignment="Center"
-                            FontSize="14"
-                            Foreground="#D14646"
-                            Text="89℃" />
-                    </Border>
-                </StackPanel>
+                    BackgroundBrush="#33D14646"
+                    Unit="℃"
+                    ValueBrush="#D14646"
+                    Value="100" />
+                <controls:DataLabel
+                    Title="温度1"
+                    Height="26"
+                    Margin="41,80,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    BackgroundBrush="#331FDCF5"
+                    Unit="℃"
+                    ValueBrush="#1FDCF5"
+                    Value="100" />
+                <controls:DataLabel
+                    Title="温度1"
+                    Height="26"
+                    Margin="146,80,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    BackgroundBrush="#33FFFF00"
+                    Unit="℃"
+                    Value="100" />
+                <controls:DataLabel
+                    Title="温度1"
+                    Height="26"
+                    Margin="250,80,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    BackgroundBrush="#33D14646"
+                    Unit="℃"
+                    ValueBrush="#D14646"
+                    Value="100" />
+                <controls:DataLabel
+                    Title="能耗"
+                    Height="26"
+                    Margin="41,134,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    BackgroundBrush="#331FDCF5"
+                    Unit="kw"
+                    ValueBrush="#1FDCF5"
+                    Value="124" />
+                <controls:DataLabel
+                    Title="功率"
+                    Height="26"
+                    Margin="146,134,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    BackgroundBrush="#33FFFF00"
+                    Unit="w"
+                    Value="2000" />
+                <controls:DataLabel
+                    Title="电压"
+                    Width="91"
+                    Height="26"
+                    Margin="250,134,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    BackgroundBrush="#33D14646"
+                    Unit="V"
+                    ValueBrush="#D14646"
+                    Value="221" />
             </Grid>
         </GroupBox>
         <TextBlock
