@@ -1,6 +1,6 @@
-﻿Home,主页
+﻿Home, 主  页 
 DataMonitor,数据监控
 CurveDetection,曲线检测
 AlarmManagement,告警管理
-History,历史记录
+ProductionRecords,生产记录
 User,用户管理

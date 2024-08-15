@@ -52,6 +52,7 @@ namespace PkwHCFramework.ViewModels
             builder.RegisterType<HomeViewModel>();
             builder.RegisterType<DataMonitorViewModel>();
             //注册Page
+            builder.RegisterType<CurveDetectionViewModel>();
             builder.RegisterType<AlarmManagementViewModel>();
 
             //创建Ioc容器
@@ -77,6 +78,10 @@ namespace PkwHCFramework.ViewModels
         public AlarmManagementViewModel AlarmManagement
         {
             get { return IocContainer.Resolve<AlarmManagementViewModel>(); }
+        }
+        public CurveDetectionViewModel CurveDetection
+        {
+            get { return IocContainer.Resolve<CurveDetectionViewModel>(); }
         }
 
         #endregion

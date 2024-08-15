@@ -34,9 +34,14 @@
         <Setter Property="FontWeight" Value="Bold" />
     </Style>
 
-    <Style x:Key="PrimaryText" TargetType="TextBlock">
+    <Style x:Key="SubTitleText" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="FontSize" Value="{DynamicResource HeadFontSize}" />
+    </Style>
+    
+    <Style x:Key="PrimaryText" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+        <Setter Property="FontSize" Value="{DynamicResource SubHeadFontSize}" />
     </Style>
     <Style x:Key="SecondText" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
