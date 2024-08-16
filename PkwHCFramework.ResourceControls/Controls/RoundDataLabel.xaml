@@ -114,11 +114,7 @@
                     </LinearGradientBrush>
                 </Border.BorderBrush>
             </Border>
-            <Ellipse
-                Margin="0"
-                Stroke="#2200CFF8"
-                StrokeDashArray="0.2,0.4"
-                StrokeThickness="8" />
+           
 
             <TextBlock
                 Margin="0,37,0,0"
