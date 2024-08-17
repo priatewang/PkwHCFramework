@@ -43,8 +43,8 @@
             <Grid>
                 <lvc:CartesianChart Margin="0,31,0,0">
                     <lvc:CartesianChart.Series>
-                        <!--<lvc:LineSeries Title="产量" Values="{Binding OutputValues}" />-->
-                        <lvc:LineSeries Title="产量" />
+                        <lvc:LineSeries Title="产量" Values="{Binding OutputValues}" />
+                        <!--<lvc:LineSeries Title="产量" />-->
                     </lvc:CartesianChart.Series>
                     <lvc:CartesianChart.AxisX>
                         <lvc:Axis Title="月份">
@@ -119,8 +119,8 @@
             <Grid>
                 <lvc:CartesianChart Margin="0,31,0,0">
                     <lvc:CartesianChart.Series>
-                        <lvc:LineSeries />
-                        <!--<lvc:LineSeries Values="{Binding EnergyValues}" />-->
+                        <!--<lvc:LineSeries />-->
+                        <lvc:LineSeries Values="{Binding EnergyValues}" />
                     </lvc:CartesianChart.Series>
                     <lvc:CartesianChart.AxisX>
                         <lvc:Axis Title="月份">
@@ -168,7 +168,7 @@
                 Margin="0,0,0,0"
                 d:ItemsSource="{d:SampleData ItemCount=5}"
                 AutoGenerateColumns="False"
-                Background="Transparent" 
+                Background="Transparent"
                 Foreground="White"
                 ItemsSource="{Binding Alarms}"
                 Style="{StaticResource DataGridBaseStyle}">
@@ -176,6 +176,7 @@
                     <Style TargetType="DataGridColumnHeader">
                         <Setter Property="Background" Value="Transparent" />
                         <Setter Property="Foreground" Value="White" />
+                        <Setter Property="HorizontalContentAlignment" Value="Center" />
                     </Style>
                 </DataGrid.ColumnHeaderStyle>
                 <DataGrid.RowStyle>
@@ -188,9 +189,18 @@
                 </DataGrid.RowStyle>
                 <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding Num}" Header="序号" />
-                    <DataGridTextColumn Binding="{Binding Name}" Header="告警信息" />
-                    <DataGridTextColumn Binding="{Binding Level}" Header="告警等级" />
-                    <DataGridTextColumn Binding="{Binding Time}" Header="时间" />
+                    <DataGridTextColumn
+                        MinWidth="100"
+                        Binding="{Binding Name}"
+                        Header="告警信息" />
+                    <DataGridTextColumn
+                        MinWidth="50"
+                        Binding="{Binding Level}"
+                        Header="告警等级" />
+                    <DataGridTextColumn
+                        MinWidth="100"
+                        Binding="{Binding Time}"
+                        Header="时间" />
                 </DataGrid.Columns>
             </DataGrid>
         </GroupBox>
@@ -347,6 +357,10 @@
             Style="{StaticResource MainTitle}"
             Text="XX设备数字化控制系统"
             TextWrapping="Wrap" />
+        <Image
+            Margin="576,188,568,254"
+            Source="/Resources/生产线.png"
+            Stretch="Fill" />
 
     </Grid>
 </UserControl>

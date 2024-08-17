@@ -1,4 +1,4 @@
-﻿Home, 主  页 
+﻿Home,  主  页  
 DataMonitor,数据监控
 CurveDetection,曲线检测
 AlarmManagement,告警管理

@@ -11,6 +11,7 @@
   <ItemGroup>
     <None Remove="Resources\Device.png" />
     <None Remove="Resources\iconfont.ttf" />
+    <None Remove="Resources\生产线.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -31,7 +32,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Resources\" />
+    <Resource Include="Resources\生产线.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
   </ItemGroup>
 
 </Project>
