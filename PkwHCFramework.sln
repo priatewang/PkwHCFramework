@@ -9,7 +9,15 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PkwHCFramework.ResourceCont
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PkwHCFramework", "PkwHCFramework\PkwHCFramework.csproj", "{2920B3FC-36FC-4B5F-B1B6-DD9F8757FAA1}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PkwHCFramework.Entity", "PkwHCFramework.Entity\PkwHCFramework.Entity.csproj", "{EE934701-4A11-4C53-A800-E339EAD0A9F2}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PkwHCFramework.Entity", "PkwHCFramework.Entity\PkwHCFramework.Entity.csproj", "{EE934701-4A11-4C53-A800-E339EAD0A9F2}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PkwHCFramework.Communications", "PkwHCFramework.Communications\PkwHCFramework.Communications.csproj", "{B5A952FC-6775-4EA9-B456-C159FE4D9578}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "解决方案项", "解决方案项", "{FC75E922-07DF-4371-A0E9-292D5710F63D}"
+	ProjectSection(SolutionItems) = preProject
+		README.en.md = README.en.md
+		README.md = README.md
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -33,6 +41,10 @@ Global
 		{EE934701-4A11-4C53-A800-E339EAD0A9F2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EE934701-4A11-4C53-A800-E339EAD0A9F2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{EE934701-4A11-4C53-A800-E339EAD0A9F2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B5A952FC-6775-4EA9-B456-C159FE4D9578}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B5A952FC-6775-4EA9-B456-C159FE4D9578}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B5A952FC-6775-4EA9-B456-C159FE4D9578}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B5A952FC-6775-4EA9-B456-C159FE4D9578}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -16,7 +16,9 @@ WPF通用上位机开发框架,包含上位机通用的模块，可视化数据�
 ## 界面演示
 
 1.  设备总览
-![Home](/doc/images/home.png)  
+![Home](/doc/images/home.png)
+2.  数据监控
+![DataMonitor](/doc/images/DataMonitor.png)
 
 
 

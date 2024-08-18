@@ -11,6 +11,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\PkwHCFramework.Communications\PkwHCFramework.Communications.csproj" />
     <ProjectReference Include="..\PkwHCFramework.Entity\PkwHCFramework.Entity.csproj" />
   </ItemGroup>
 

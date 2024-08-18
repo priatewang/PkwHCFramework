@@ -12,8 +12,8 @@
     <!--  Button  -->
 
     <Style
-        x:Key="PrimaryButon"
-        BasedOn="{DynamicResource ButtonDefault}"
+        x:Key="PrimaryButton"
+        BasedOn="{StaticResource ButtonDefault}"
         TargetType="Button">
         <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource ButtonTextBrush}" />
@@ -38,7 +38,7 @@
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="FontSize" Value="{DynamicResource HeadFontSize}" />
     </Style>
-    
+
     <Style x:Key="PrimaryText" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="FontSize" Value="{DynamicResource SubHeadFontSize}" />
