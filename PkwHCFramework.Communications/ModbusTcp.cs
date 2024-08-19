@@ -115,6 +115,7 @@ namespace PkwHCFramework.Communications
         /// </summary>
         public void DoMonitor()
         {
+            _link.Comm = this;
             Task.Run(() =>
             {
                 //防止重复启动

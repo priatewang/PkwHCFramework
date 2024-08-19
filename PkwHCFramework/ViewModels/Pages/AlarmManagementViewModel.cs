@@ -8,7 +8,7 @@ using CommunityToolkit.Mvvm.Input;
 using HandyControl.Data;
 using PkwDevFramework.Common;
 using PkwDevFramework.WpfMvvm;
-using PkwHCFramework.Entity;
+using PkwHCFramework.Entity.DomainModels;
 
 namespace PkwHCFramework.ViewModels.Pages
 {

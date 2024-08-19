@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Autofac;
 using PkwDevFramework.Common;
 using PkwDevFramework.WpfMvvm;
+using PkwHCFramework.Core;
 using PkwHCFramework.Entity;
 using PkwHCFramework.ViewModels.Pages;
 using SqlSugar;
@@ -55,8 +56,14 @@ namespace PkwHCFramework.ViewModels
             builder.RegisterType<CurveDetectionViewModel>();
             builder.RegisterType<AlarmManagementViewModel>();
 
+            //注册服务
+            builder.RegisterType<DataMonitorService>().SingleInstance();
+
             //创建Ioc容器
             IocContainer.SetContainer(builder.Build());
+
+            //创建单例
+            IocContainer.Resolve<DataMonitorService>();
         }
 
         #region ViewModel实例

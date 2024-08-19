@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using LiveCharts;
 using PkwDevFramework.Common;
 using PkwDevFramework.WpfMvvm;
-using PkwHCFramework.Entity;
+using PkwHCFramework.Entity.DomainModels;
 using PkwHCFramework.Models;
 using PkwHCFramework.ResourceControls.Controls;
 

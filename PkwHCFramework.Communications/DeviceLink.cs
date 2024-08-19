@@ -31,6 +31,9 @@ namespace PkwHCFramework.Communications
         [JsonIgnore]
         public List<RegisterPoint> Points { get; set; }
 
+        [JsonIgnore]
+        public ModbusTcp Comm { get; set; }
+
         public DeviceLink()
         {
             Points = new List<RegisterPoint>();

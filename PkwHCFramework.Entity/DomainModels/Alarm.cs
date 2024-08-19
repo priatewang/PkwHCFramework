@@ -1,12 +1,10 @@
-﻿using SqlSugar;
+﻿using PkwDevFramework.Common;
+using SqlSugar;
 
-namespace PkwHCFramework.Entity
+namespace PkwHCFramework.Entity.DomainModels
 {
-    public class Alarm
+    public class Alarm : BaseEntity
     {
-        [SugarColumn(IsPrimaryKey = true, IsIdentity = true)]
-        public int Id { get; set; }
-
         [SugarColumn(Length = 20)]
         public string DeviceId { get; set; }
 
