@@ -36,7 +36,8 @@ namespace PkwHCFramework.Core
                     RegisterType = values[3],
                     Address = int.Parse(values[4]),
                     Length = int.Parse(values[5]),
-                    DeviceId = values[6]
+                    DeviceId = values[6],
+                    Tag = values[7],
                 };
                 LinkModels.FirstOrDefault(x => x.UID == point.DeviceId)?.Points.Add(point);
                 AllPoints.Add(point);
@@ -63,7 +64,7 @@ namespace PkwHCFramework.Core
         }
 
         /// <summary>
-        /// 写入
+        /// 批量写入
         /// </summary>
         /// <param name="uid"></param>
         /// <param name="points"></param>
@@ -79,6 +80,23 @@ namespace PkwHCFramework.Core
             {
                 link.Comm.Write(point);
             }
+        }
+
+        /// <summary>
+        /// 写入
+        /// </summary>
+        /// <param name="deviceid"></param>
+        /// <param name="point"></param>
+        /// <exception cref="ArgumentNullException"></exception>
+        public void Write(string deviceid, RegisterPoint point)
+        {
+            var link = LinkModels.FirstOrDefault(x => x.UID == deviceid);
+            if (link == null)
+            {
+                throw new ArgumentNullException("未找到");
+            }
+
+            link.Comm.Write(point);
         }
         #endregion
     }

@@ -32,8 +32,6 @@ namespace PkwHCFramework.Models
             set { SetProperty(ref _currentValue, value); }
         }
 
-        public object WriteValue { get; set; }
-
         public RegisterPoint Model { get; set; }
 
         public DataPoint(RegisterPoint pointModel)
@@ -43,7 +41,12 @@ namespace PkwHCFramework.Models
             PointDescription = pointModel.Name;
             VarAddress = pointModel.RegisterType + ":" + pointModel.Address;
             VarType = pointModel.Type.ToString();
-            IsOnOff = pointModel.Type.Name == "System.Boolean";
+            IsOnOff = pointModel.Type.FullName == "System.Boolean";
+        }
+
+        public void UpdateValue()
+        {
+            CurrentValue = Model.Value;
         }
     }
 }

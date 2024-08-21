@@ -28,6 +28,8 @@ namespace PkwHCFramework.Communications
 
         public string DeviceId { get; set; }
 
+        public string Tag { get; set; }
+
         /// <summary>
         /// 当前值
         /// </summary>

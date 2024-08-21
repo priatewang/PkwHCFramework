@@ -48,7 +48,7 @@
                     FontWeight="Bold"
                     IsReadOnly="true"
                     Style="{StaticResource TextBoxExtend}"
-                    Text="运行"
+                    Text="{Binding RunStatus}"
                     TextAlignment="Center" />
                 <TextBox
                     Width="300"
@@ -62,7 +62,7 @@
                     FontWeight="Bold"
                     IsReadOnly="true"
                     Style="{StaticResource TextBoxExtend}"
-                    Text="产品1"
+                    Text="{Binding Datas[1].CurrentValue}"
                     TextAlignment="Center" />
                 <TextBox
                     Width="300"
@@ -76,7 +76,7 @@
                     FontWeight="Bold"
                     IsReadOnly="true"
                     Style="{StaticResource TextBoxExtend}"
-                    Text="5"
+                    Text="{Binding Datas[3].CurrentValue}"
                     TextAlignment="Center" />
                 <TextBox
                     Width="300"
@@ -90,7 +90,7 @@
                     FontWeight="Bold"
                     IsReadOnly="true"
                     Style="{StaticResource TextBoxExtend}"
-                    Text="1453"
+                    Text="{Binding Datas[2].CurrentValue}"
                     TextAlignment="Center" />
                 <TextBlock
                     Margin="8"
@@ -110,7 +110,7 @@
                     FontWeight="Bold"
                     IsReadOnly="true"
                     Style="{StaticResource TextBoxExtend}"
-                    Text="92"
+                    Text="{Binding Datas[4].CurrentValue}"
                     TextAlignment="Center" />
                 <TextBox
                     Width="300"
@@ -124,7 +124,7 @@
                     FontWeight="Bold"
                     IsReadOnly="true"
                     Style="{StaticResource TextBoxExtend}"
-                    Text="89"
+                    Text="{Binding Datas[5].CurrentValue}"
                     TextAlignment="Center" />
                 <TextBox
                     Width="300"
@@ -138,7 +138,7 @@
                     FontWeight="Bold"
                     IsReadOnly="true"
                     Style="{StaticResource TextBoxExtend}"
-                    Text="90"
+                    Text="{Binding Datas[6].CurrentValue}"
                     TextAlignment="Center" />
             </StackPanel>
         </GroupBox>
@@ -157,21 +157,21 @@
                     MinWidth="60"
                     Margin="0"
                     Command="{Binding ControlCommand}"
-                    CommandParameter="PowerOn"
+                    CommandParameter="Power-On"
                     Content="上电"
                     Style="{StaticResource PrimaryButton}" />
                 <Button
                     MinWidth="60"
                     Margin="0"
                     Command="{Binding ControlCommand}"
-                    CommandParameter="PowerOff"
+                    CommandParameter="Power-Off"
                     Content="断电"
                     Style="{StaticResource PrimaryButton}" />
                 <Button
                     MinWidth="60"
                     Margin="0"
                     Command="{Binding ControlCommand}"
-                    CommandParameter="Running"
+                    CommandParameter="Run-On"
                     Content="启动"
                     Style="{StaticResource PrimaryButton}" />
 
@@ -179,59 +179,54 @@
                     MinWidth="60"
                     Margin="0"
                     Command="{Binding ControlCommand}"
-                    CommandParameter="Stop"
+                    CommandParameter="Run-Off"
                     Content="停止"
                     IsEnabled="{Binding ElementName=DeviceGrid, Path=DataContext.Signal}"
                     Style="{StaticResource PrimaryButton}" />
 
 
+
                 <Button
                     MinWidth="60"
                     Margin="0"
                     Command="{Binding ControlCommand}"
-                    CommandParameter="Reset"
-                    Content="复位"
+                    CommandParameter="ESP-On"
+                    Content="紧急停止"
                     Style="{StaticResource PrimaryButton}" />
                 <Button
                     MinWidth="60"
                     Margin="0"
                     Command="{Binding ControlCommand}"
-                    CommandParameter="PowerOff"
-                    Content="紧急停止"
+                    CommandParameter="ESP-Off"
+                    Content="复位"
                     Style="{StaticResource PrimaryButton}" />
             </UniformGrid>
         </GroupBox>
         <GroupBox
             Width="420"
-            Height="705"
-            Margin="576,129,769,66"
+            Margin="672,94,673,38"
             Header="点位实时监控（带控制）">
             <ListBox
                 HorizontalAlignment="Left"
                 VerticalAlignment="Top"
                 d:ItemsSource="{d:SampleData ItemCount=5}"
-                ItemsSource="{Binding DataPoints}">
+                ItemsSource="{Binding Datas}">
                 <ListBox.ItemTemplate>
                     <DataTemplate DataType="{x:Type model:DataPoint}">
-                        <uc:DataPointUC IsControl="True" />
+                        <uc:DataPointUC IsControl="True" SetValueCommand="{Binding DataContext.SetPoitnValueCmd, RelativeSource={RelativeSource AncestorType=local:DataMonitorPage}}" />
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
         </GroupBox>
-
-
-
         <GroupBox
             Width="420"
-            Height="705"
-            Margin="1147,129,198,66"
+            Margin="1147,94,198,38"
             Header="点位实时监控">
-
             <ListBox
                 HorizontalAlignment="Left"
                 VerticalAlignment="Top"
                 d:ItemsSource="{d:SampleData ItemCount=5}"
-                ItemsSource="{Binding DataPoints}">
+                ItemsSource="{Binding Datas}">
                 <ListBox.ItemTemplate>
                     <DataTemplate DataType="{x:Type model:DataPoint}">
                         <uc:DataPointUC IsControl="False" />
@@ -239,7 +234,5 @@
                 </ListBox.ItemTemplate>
             </ListBox>
         </GroupBox>
-
-
     </Grid>
 </UserControl>

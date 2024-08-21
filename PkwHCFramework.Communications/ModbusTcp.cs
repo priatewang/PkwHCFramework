@@ -306,15 +306,23 @@ namespace PkwHCFramework.Communications
                     writebuffer.Add(LengthBytes[0]);
                     //添加数据长度
                     writebuffer.Add(dataLen);
-
+                    var method = point.Type.GetMethod(
+                        "Parse",
+                        BindingFlags.Public | BindingFlags.Static,
+                        new Type[] { typeof(string) }
+                    );
+                    object value = method.Invoke(
+                        null,
+                        new object[] { point.WriteValue.ToString() }
+                    );
                     //转换成字节数组
                     var converterMothed = typeof(BitConverter).GetMethod(
                         "GetBytes",
                         BindingFlags.Public | BindingFlags.Static,
                         new[] { point.Type }
                     );
-                    var valueBytes = (byte[])
-                        converterMothed.Invoke(null, new object[] { point.WriteValue });
+
+                    var valueBytes = (byte[])converterMothed.Invoke(null, new object[] { value });
 
                     //转字节序
                     byte[] newbytes = new byte[point.Length * 2];

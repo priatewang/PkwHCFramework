@@ -1,0 +1,42 @@
+﻿<Window
+    x:Class="PkwHCFramework.Dialogs.SetIODialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:PkwHCFramework.Dialogs"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="IO设置"
+    Width="327"
+    Height="182"
+    mc:Ignorable="d">
+    <StackPanel>
+        <TextBlock
+            Height="15"
+            MinWidth="60"
+            Margin="0,0,0,0"
+            Text="{Binding PointDescription}"
+            TextAlignment="Left"
+            TextWrapping="Wrap" />
+        <TextBlock
+            Height="15"
+            MinWidth="60"
+            Margin="0,0,0,0"
+            Text="{Binding PointNum}"
+            TextAlignment="Left"
+            TextWrapping="Wrap"
+            Visibility="Visible" />
+
+        <TextBlock TextAlignment="Left">
+            <Run Text="地址:" />
+            <Run Text="{Binding VarAddress}" />
+        </TextBlock>
+        <StackPanel Orientation="Horizontal">
+            <RadioButton Content="ON" IsChecked="{Binding WriteValue}" />
+            <RadioButton Content="OFF" IsChecked="{Binding WriteValue, Converter={StaticResource Boolean2BooleanReConverter}}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+            <Button Click="Button_Click" Content="确定" />
+            <Button Content="取消" />
+        </StackPanel>
+    </StackPanel>
+</Window>

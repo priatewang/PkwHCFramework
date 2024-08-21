@@ -5,12 +5,5 @@
     "Port": 502,
     "SlaveId": 1,
     "AcqTimeSpan": 1
-  },
-  {
-    "UID": "device02",
-    "Ip": "127.0.0.1",
-    "Port": 503,
-    "SlaveId": 1,
-    "AcqTimeSpan": 1
   }
 ]
