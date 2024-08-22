@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using LiveCharts;
+using LiveCharts.Configurations;
 using PkwDevFramework.Common;
 using PkwDevFramework.WpfMvvm;
 using PkwHCFramework.Entity.DomainModels;
@@ -48,6 +49,11 @@ namespace PkwHCFramework.ViewModels.Pages
 
         public HomeViewModel(Repository<Alarm> alarmRepository)
         {
+            var config = Mappers
+                .Xy<DataModel>()
+                .X(model => (double)model.DataX)
+                .Y(model => model.Value);
+            Charting.For<DataModel>(config);
             _alarmRepository = alarmRepository;
             Initialize();
         }
@@ -96,22 +102,6 @@ namespace PkwHCFramework.ViewModels.Pages
             }
 
             Alarms = new List<AlarmModel>();
-            Alarms.Add(
-                new AlarmModel()
-                {
-                    Name = "紧急停止",
-                    Time = DateTime.Now,
-                    Level = 1
-                }
-            );
-            Alarms.Add(
-                new AlarmModel()
-                {
-                    Name = "开启",
-                    Time = DateTime.Now,
-                    Level = 3
-                }
-            );
         }
 
         public override void PageActiving(object sender, EventArgs e)

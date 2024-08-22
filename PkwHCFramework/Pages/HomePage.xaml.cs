@@ -25,11 +25,6 @@ namespace PkwHCFramework.Pages
     {
         public HomePage()
         {
-            var config = Mappers
-                .Xy<DataModel>()
-                .X(model => (double)model.DataX)
-                .Y(model => model.Value);
-            Charting.For<DataModel>(config);
             InitializeComponent();
         }
     }

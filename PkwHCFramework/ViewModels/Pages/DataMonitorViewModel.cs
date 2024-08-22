@@ -99,8 +99,10 @@ namespace PkwHCFramework.ViewModels.Pages
             while (true)
             {
                 Datas.ForEach(x => x.UpdateValue());
-                RunStatus = RunStatusText((short)Datas[0].CurrentValue);
-
+                if (Datas[0].CurrentValue != null)
+                {
+                    RunStatus = RunStatusText((short)Datas[0].CurrentValue);
+                }
                 Thread.Sleep(500);
             }
         }
