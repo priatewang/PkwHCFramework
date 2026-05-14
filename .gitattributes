@@ -1,0 +1,21 @@
+# 统一换行符为 CRLF（Windows 默认）
+* text=auto
+
+# 源码文件
+*.cs text diff=csharp
+*.xaml text
+*.csproj text
+*.sln text
+*.txt text
+*.json text
+*.md text
+*.config text
+
+# 二进制文件
+*.dll binary
+*.pdb binary
+*.exe binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.ttf binary

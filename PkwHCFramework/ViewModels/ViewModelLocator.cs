@@ -1,9 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Autofac;
+using Microsoft.Extensions.Configuration;
 using PkwDevFramework.Common;
 using PkwDevFramework.WpfMvvm;
 using PkwHCFramework.ViewModels.Pages;
@@ -20,13 +21,19 @@ namespace PkwHCFramework.ViewModels
         {
             //实现依赖注入，IOC容器创建
             ContainerBuilder builder = new ContainerBuilder();
+
+            //加载配置文件
+            var configuration = new ConfigurationBuilder()
+                .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
+                .AddJsonFile("Config/appsettings.json", optional: false, reloadOnChange: true)
+                .Build();
+
             #region 数据库注册
 
             //数据库注册
             builder.Register<ISqlSugarClient>(context =>
             {
-                var connectionString =
-                    "Data Source=127.0.0.1;Database=hongfeng;User ID=root;Password=123456;CharSet=utf8;port=3306;";
+                var connectionString = configuration.GetConnectionString("mysql");
                 SqlSugarClient db = new SqlSugarClient(
                     new ConnectionConfig()
                     {

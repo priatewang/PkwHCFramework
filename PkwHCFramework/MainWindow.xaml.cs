@@ -35,5 +35,12 @@ namespace PkwHCFramework
                 this.Close();
             }
         }
+
+        private void Grid_MouseMove(object sender, MouseEventArgs e)
+        {
+            
+            this.DragMove();
+
+        }
     }
 }
