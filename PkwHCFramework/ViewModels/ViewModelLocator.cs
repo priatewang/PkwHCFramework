@@ -1,78 +1,94 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Autofac;
 using Microsoft.Extensions.Configuration;
 using PkwDevFramework.Common;
-using PkwDevFramework.WpfMvvm;
+using PkwHCFramework.Common.IoC;
+using PkwHCFramework.Common.Mvvm;
+using PkwHCFramework.Models;
+using PkwHCFramework.Pages;
 using PkwHCFramework.ViewModels.Pages;
 using SqlSugar;
 
 namespace PkwHCFramework.ViewModels
 {
     /// <summary>
-    /// VM定位器
+    /// ViewModel 定位器 — 负责 IoC 容器初始化、服务注册、VM 暴露。
+    /// 通过 App.xaml 资源字典实例化，供 XAML DataContext 绑定使用。
     /// </summary>
     public class ViewModelLocator
     {
+        private readonly IContainer _container;
+
         public ViewModelLocator()
         {
-            //实现依赖注入，IOC容器创建
-            ContainerBuilder builder = new ContainerBuilder();
+            var builder = new ContainerBuilder();
 
-            //加载配置文件
+            // ==================== 配置 ====================
             var configuration = new ConfigurationBuilder()
                 .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
                 .AddJsonFile("Config/appsettings.json", optional: false, reloadOnChange: true)
                 .Build();
+            builder.RegisterInstance(configuration).As<IConfiguration>();
 
-            #region 数据库注册
-
-            //数据库注册
+            // ==================== 数据库 ====================
             builder.Register<ISqlSugarClient>(context =>
             {
                 var connectionString = configuration.GetConnectionString("mysql");
-                SqlSugarClient db = new SqlSugarClient(
-                    new ConnectionConfig()
-                    {
-                        ConnectionString = connectionString,
-                        DbType = DbType.MySql,
-                        IsAutoCloseConnection = true,
-                    }
-                );
-                db.Aop.OnLogExecuted = (sql, par) => {
-                    //Console.WriteLine();
-                    //Console.WriteLine($"{DateTime.Now.ToString()}--sql语句：{sql}");
-                    //Console.WriteLine("-------------------------------------");
+                var db = new SqlSugarClient(new ConnectionConfig()
+                {
+                    ConnectionString = connectionString,
+                    DbType = DbType.MySql,
+                    IsAutoCloseConnection = true,
+                });
+                db.Aop.OnLogExecuted = (sql, par) =>
+                {
+                    // 调试时可启用 SQL 日志
+                    // System.Diagnostics.Debug.WriteLine($"{DateTime.Now:yyyy-MM-dd HH:mm:ss} SQL: {sql}");
                 };
                 return db;
             });
-            //注册仓储
             builder.RegisterGeneric(typeof(Repository<>));
-            #endregion
 
-            //注册VM
-            builder.RegisterType<MainViewModel>();
+            // ==================== 页面导航注册表（实现 IPageResolver） ====================
+            // 同时注册为 IPageResolver（NavViewModel 使用）和具体类型（MainViewModel 使用）
+            // 合并为一次注册：确保 OnActivated 在任意解析路径下都会触发
+            builder.RegisterType<PageNavigationRegistry>()
+                   .AsSelf()
+                   .As<IPageResolver>()
+                   .OnActivated(e =>
+                   {
+                       // 集中注册所有页面映射（新增页面在此添加一行）
+                       e.Instance
+                           .Register("Home", typeof(HomePage));
+                       // .Register("DataMonitor", typeof(DataMonitorPage));
+                       // .Register("CurveDetection", typeof(CurveDetectionPage));
+                       // .Register("History", typeof(HistoryPage));
+                       // .Register("User", typeof(UserPage));
+                   })
+                   .SingleInstance();
+
+            // ==================== ViewModel ====================
+            builder.RegisterType<MainViewModel>()
+                   .OnActivated(e => e.Instance.Init())
+                   .SingleInstance();
             builder.RegisterType<HomeViewModel>();
 
-            //创建Ioc容器
-            IocContainer.SetContainer(builder.Build());
+            // ==================== 容器构建 ====================
+            _container = builder.Build();
+            IocContainer.SetContainer(_container);
         }
 
-        #region ViewModel实例
+        #region ViewModel 实例（供 XAML DataContext 绑定）
 
+        /// <summary>
+        /// 主窗口 ViewModel
+        /// </summary>
+        public MainViewModel Main => _container.Resolve<MainViewModel>();
 
-        public MainViewModel Main
-        {
-            get { return IocContainer.Resolve<MainViewModel>(); }
-        }
-
-        public HomeViewModel Home
-        {
-            get { return IocContainer.Resolve<HomeViewModel>(); }
-        }
+        /// <summary>
+        /// 主页 ViewModel
+        /// </summary>
+        public HomeViewModel Home => _container.Resolve<HomeViewModel>();
 
         #endregion
     }

@@ -9,6 +9,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PkwHCFramework.ResourceCont
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PkwHCFramework", "PkwHCFramework\PkwHCFramework.csproj", "{2920B3FC-36FC-4B5F-B1B6-DD9F8757FAA1}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PkwHCFramework.Common", "PkwHCFramework.Common\PkwHCFramework.Common.csproj", "{F894D637-681D-763F-00B0-9CD1419B0182}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{2920B3FC-36FC-4B5F-B1B6-DD9F8757FAA1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2920B3FC-36FC-4B5F-B1B6-DD9F8757FAA1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2920B3FC-36FC-4B5F-B1B6-DD9F8757FAA1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F894D637-681D-763F-00B0-9CD1419B0182}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F894D637-681D-763F-00B0-9CD1419B0182}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F894D637-681D-763F-00B0-9CD1419B0182}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F894D637-681D-763F-00B0-9CD1419B0182}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
